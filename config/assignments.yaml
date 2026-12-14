@@ -1,0 +1,74 @@
+version: "v0.1"
+source_document: "Python_contents.pdf (page 17)"
+submission_format:
+  cell_split_required: true
+  expected_cells:
+    - assignment_id: "VM"
+      header_markers: ["自動販売機", "自販機"]
+    - assignment_id: "OX"
+      header_markers: ["○×ゲーム", "〇×ゲーム", "oxゲーム", "OXゲーム", "マルバツ", "三目並べ"]
+    - assignment_id: "RPS"
+      header_markers: ["じゃんけんゲーム", "じゃんけん", "ジャンケン"]
+
+assignments:
+  VM:
+    title: "自動販売機プログラム"
+    max_score: 16
+    criteria:
+      - id: "VM-01"
+        description: "4種類の飲み物を、飲み物→価格の辞書形式で管理する。"
+        verification: "静的解析＋実行時状態（dictリテラル、dict()、辞書内包表記等をすべて許容）"
+      - id: "VM-02"
+        description: "候補にない飲み物を選択してもエラーにならず、再入力できる。"
+        verification: "存在しない商品名入力→エラー停止せず再入力プロンプトへ遷移"
+      - id: "VM-03"
+        description: "投入金額を入力し、購入する飲み物を選べる。"
+        verification: "標準入力シナリオ（金額入力と商品選択の成立）"
+      - id: "VM-04"
+        description: "価格 <= 投入額なら購入成功し、お釣りを正しく計算する。"
+        verification: "同額（お釣り0円）および超過額でのお釣り計算検証"
+      - id: "VM-05"
+        description: "価格 > 投入額なら購入できない旨を表示する。"
+        verification: "金額不足シナリオで購入不可メッセージが出力されること"
+
+  OX:
+    title: "○×ゲーム"
+    max_score: 16
+    criteria:
+      - id: "OX-01"
+        description: "3×3のマスを持つ盤面が成立している。"
+        verification: "状態・盤面表示の解析（1次元リスト、2次元リスト、辞書などデータ構造は自由）"
+      - id: "OX-02"
+        description: "「○」「×」を交互に入力できる。"
+        verification: "複数手のトレースで手番記号が交互に切り替わること"
+      - id: "OX-03"
+        description: "全9マスが埋まるまでループで入力を繰り返す。"
+        verification: "9手完走および9手埋まった後のループ終了確認"
+      - id: "OX-04"
+        description: "埋まっているマス、または範囲外の指定時に再入力を求める。"
+        verification: "重複座標・範囲外座標の入力時に上書きやクラッシュせず再入力になること"
+      - id: "OX-05"
+        description: "入力のたびに盤面を表示する。"
+        verification: "各手入力後および最終手（9手目）入力後の盤面出力確認"
+    optional_features:
+      - "勝敗判定（3つ揃ったかどうかの判定）は任意であり、実装されていなくても減点しない。"
+
+  RPS:
+    title: "じゃんけんゲーム"
+    max_score: 16
+    criteria:
+      - id: "RPS-01"
+        description: "ユーザーが「グー」「チョキ」「パー」のいずれかを入力できる。"
+        verification: "3種類の手の入力受付"
+      - id: "RPS-02"
+        description: "コンピューターはランダムに手を選択する。"
+        verification: "構造解析（randomモジュール等の利用）＋乱数シード/フック制御実行"
+      - id: "RPS-03"
+        description: "勝ち・負け・あいこを正しく判定して表示する。"
+        verification: "3×3の9組合せでの勝敗・あいこ表示の整合性"
+      - id: "RPS-04"
+        description: "どちらかが先に2勝した時点でゲームを終える。"
+        verification: "ユーザー2勝先取／コンピューター2勝先取／あいこを挟む連戦での終了確認"
+    optional_features:
+      - "random.choiceは補足例であり、randint等の他乱数APIによる適正なランダム選択も許容する。"
+      - "コンピューターの手を先に表示しても課題文違反ではないため自動減点しない。"

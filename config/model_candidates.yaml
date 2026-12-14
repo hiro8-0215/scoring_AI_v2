@@ -1,0 +1,51 @@
+version: "v0.1"
+default_model: "lfm3:1.7b-q4_K_M"
+
+models:
+  deterministic:
+    adapter: "deterministic"
+    description: "実験A: AST＋隔離実行テスト＋決定的ルールエンジン（LLMなしベースライン）"
+
+  lfm3:1.7b-q4_K_M:
+    adapter: "ollama"
+    ollama_model_name: "lfm3-local:1.7b-q4_k_m"
+    runtime_dir: "runtime/local-ai-lfm3"
+    ollama_exe: "runtime/local-ai-lfm3/ollama/ollama.exe"
+    models_dir: "runtime/local-ai-lfm3/models"
+    host: "127.0.0.1:11438"
+    options:
+      num_ctx: 4096
+      num_predict: 512
+      temperature: 0.0
+      top_k: 50
+      repeat_penalty: 1.1
+      seed: 42
+    description: "実験B: 第一候補 Liquid AI LFM3-1.7B Q4_K_M（ローカルCPU推論）"
+
+  lfm3-local:1.7b-q4_k_m:
+    alias_of: "lfm3:1.7b-q4_K_M"
+
+  qwen3.5:4b:
+    adapter: "ollama"
+    ollama_model_name: "qwen3.5:4b-q4_K_M"
+    runtime_dir: 'C:\Users\HIROYA\Documents\Codex\local-ai-4b'
+    ollama_exe: 'C:\Users\HIROYA\Documents\Codex\local-ai-lfm3\ollama\ollama.exe'
+    models_dir: 'C:\Users\HIROYA\Documents\Codex\local-ai-4b\models'
+    host: "127.0.0.1:11435"
+    options:
+      num_ctx: 4096
+      num_predict: 512
+      temperature: 0.0
+      top_k: 50
+      repeat_penalty: 1.1
+      seed: 42
+    description: "実験C: 中間候補 Qwen3.5 4B Q4_K_M（ローカルCPU推論）"
+
+  qwen3.5:4b-q4_K_M:
+    alias_of: "qwen3.5:4b"
+
+  router:lfm3-to-qwen4b:
+    adapter: "router"
+    primary_model: "lfm3:1.7b-q4_K_M"
+    fallback_model: "qwen3.5:4b"
+    description: "二段階ルーティング: 通常はLFM3-1.7B、要確認・矛盾・大幅減点時のみQwen3.5-4Bで再判定"

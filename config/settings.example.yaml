@@ -1,0 +1,32 @@
+# ============================================================================
+# Python課題 自動採点AI — ローカル設定テンプレート
+# ============================================================================
+# 通常は Setup.cmd を実行すると対話形式で config/settings.local.yaml が自動作成されます。
+# 手動で設定したい場合は、このファイルを config/settings.local.yaml にコピーして編集してください。
+# （※ config/settings.local.yaml は .gitignore 対象のため GitHub にはアップロードされません）
+
+# 1. GASブリッジのウェブアプリURL（Setup.cmd で設定）
+gas_bridge_url: ""
+
+# 2. 採点結果スプレッドシートの自動共有先メールアドレス（複数指定可）
+#    プライベート用・研究室用など、結果を受け取りたいメアドを記載します。
+#    （※Colabファイルの作成者＝先生のメアドにも自動で共有されます）
+share_result_with_emails:
+  # - "your-personal@gmail.com"
+  # - "your-lab@university.ac.jp"
+
+# 3. 採点モデル
+#    - "smart-hybrid"     : 【推奨】全員をWASI実行＋AST採点し、減点・要確認の課題だけローカルAI (LFM3-1.7B) で精密レビュー
+#    - "lfm3:1.7b-q4_K_M" : 全員・全課題にローカルAI (LFM3-1.7B) ＋ WASI実行を適用
+#    - "deterministic"    : WASI実行＋AST決定的ルールエンジンのみ（最速・LLMなし）
+default_model: "smart-hybrid"
+
+# 4. 検索対象ファイル名プレフィックス
+#    - "auto" にすると実行年の西暦下2桁から自動で "sb1{YY}q_"（例: 2026年→sb126q_, 2027年→sb127q_）を検索します。
+#    - 特定フォルダ内だけを対象にしたい場合は GoogleドライブのフォルダURL を指定できます。
+file_query: "auto"
+
+# 5. 過年度（去年の分）を自動除外するフィルター
+filter:
+  created_within_days: 300
+  skip_already_graded: true

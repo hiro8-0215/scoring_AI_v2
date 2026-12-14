@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# 個人情報・ローカル環境固有の設定（GitHubには絶対に上げない）
+config/settings.local.yaml
+config/graded_history.json
+
+# 学生提出データ・採点出力・一時ファイル
+work/
+output/
+reports/
+runtime/scratch/
+
+# 初回Setup.cmdで自動ダウンロードされる大容量AIモデル（約1.1GB）
+runtime/local-ai-lfm3/

@@ -1,0 +1,231 @@
+rubric_version: "v0.1"
+max_score_per_assignment: 16
+total_max_score: 48
+
+policy:
+  formula: "max(0, 16 - sum(unique_root_cause_deductions))"
+  deduplicate_by_root_cause: true
+  cell_split_violation_policy: "warn_only" # 課題本体のバグと混ぜない（計画書p.4）
+  cell_split_deduction: 0
+
+severities:
+  critical:
+    label: "致命的"
+    min_deduction: 8
+    max_deduction: 16
+    description: "実行不能、主要機能の全面不成立、通常利用では課題を完了できないなど。"
+  major:
+    label: "重大"
+    min_deduction: 4
+    max_deduction: 7
+    description: "特定操作で停止、主要な入力・判定が成立しない、終了に重大な支障があるなど。"
+  minor:
+    label: "軽微"
+    min_deduction: 1
+    max_deduction: 3
+    description: "条件の一部未達でも、利用者が概ね進行・完了できる。表示の欠落や限定的なエラーなど。"
+  none:
+    label: "減点なし"
+    min_deduction: 0
+    max_deduction: 0
+    description: "必須条件を満たす。変数名・配列次元・関数構造・装飾・模範解答との相違のみ。"
+
+criteria_rules:
+  # A. 自動販売機 (16点)
+  VM-01:
+    assignment_id: "VM"
+    title: "4種類の飲み物を辞書形式で管理"
+    default_severity: "major"
+    default_deduction: 6
+    min_deduction: 4
+    max_deduction: 7
+    precedent_note: "過去採点実例（ug27採点）: 辞書型でない → -6点（10/16点）"
+  VM-02:
+    assignment_id: "VM"
+    title: "候補にない飲み物のエラー回避・再入力"
+    default_severity: "minor"
+    default_deduction: 3
+    min_deduction: 2
+    max_deduction: 6
+    sub_rules:
+      error_on_invalid_item:
+        severity: "minor"
+        deduction: 3
+        reason: "候補以外の飲み物を選択するとエラーまたは再入力できない"
+      infinite_loop_after_selection:
+        severity: "minor"
+        deduction: 3
+        reason: "購入・選択処理のループが終わらない"
+    precedent_note: "過去採点実例（python課題評価）: 候補以外を選択するとエラー(-3点)、ループが終わらない(-3点)"
+  VM-03:
+    assignment_id: "VM"
+    title: "投入金額の入力と飲み物の選択"
+    default_severity: "critical"
+    default_deduction: 16
+    min_deduction: 8
+    max_deduction: 16
+    precedent_note: "過去採点実例（ug27採点）: 金額の入力時点でエラー → -16点（0/16点）"
+  VM-04:
+    assignment_id: "VM"
+    title: "価格<=投入額での購入成功とお釣り計算"
+    default_severity: "major"
+    default_deduction: 4
+    min_deduction: 3
+    max_deduction: 7
+    sub_rules:
+      wrong_change_calculation:
+        severity: "major"
+        deduction: 4
+        reason: "お釣りの計算結果が正しくない"
+      boundary_equal_price_fail:
+        severity: "minor"
+        deduction: 3
+        reason: "価格と投入金額が同額（お釣り0円）のときに購入できない"
+  VM-05:
+    assignment_id: "VM"
+    title: "価格>投入額での購入不可メッセージ表示"
+    default_severity: "minor"
+    default_deduction: 3
+    min_deduction: 2
+    max_deduction: 6
+
+  # B. ○×ゲーム (16点)
+  OX-01:
+    assignment_id: "OX"
+    title: "3×3のマスを持つ盤面の成立"
+    default_severity: "critical"
+    default_deduction: 12
+    min_deduction: 8
+    max_deduction: 16
+  OX-02:
+    assignment_id: "OX"
+    title: "「○」「×」の交互入力"
+    default_severity: "critical"
+    default_deduction: 12
+    min_deduction: 6
+    max_deduction: 12
+    precedent_note: "過去採点実例（ug27採点）: ○しか入力されない → -12点（4/16点）"
+  OX-03:
+    assignment_id: "OX"
+    title: "全9マスが埋まるまでループで入力を繰り返す"
+    default_severity: "minor"
+    default_deduction: 3
+    min_deduction: 2
+    max_deduction: 8
+    sub_rules:
+      loop_does_not_terminate:
+        severity: "minor"
+        deduction: 3
+        reason: "全9マスが埋まってもループが終わらない"
+      cannot_fill_all_9_cells:
+        severity: "major"
+        deduction: 4
+        reason: "最後のマスまで全9マスを埋めることができない"
+    precedent_note: "過去採点実例（python課題評価）: ループが終わらない → -3点（13/16点）、最後のマスを埋めることができない（表示欠落と複合で-6点）"
+  OX-04:
+    assignment_id: "OX"
+    title: "埋まっているマス・範囲外指定時の再入力"
+    default_severity: "major"
+    default_deduction: 6
+    min_deduction: 3
+    max_deduction: 7
+    sub_rules:
+      overwrite_occupied_cell:
+        severity: "major"
+        deduction: 6
+        reason: "すでに埋まっているマスを指定した際に上書きしてしまう（または挙動がおかしくなる）"
+      out_of_bounds_error:
+        severity: "minor"
+        deduction: 3
+        reason: "範囲外のマスを指定した際にエラー停止または再入力にならない"
+    precedent_note: "過去採点実例（python課題評価）: すでに埋まっている場所を選択すると挙動がおかしくなる → -6点（10/16点）"
+  OX-05:
+    assignment_id: "OX"
+    title: "入力のたびに盤面を表示"
+    default_severity: "minor"
+    default_deduction: 2
+    min_deduction: 2
+    max_deduction: 6
+    sub_rules:
+      missing_final_board:
+        severity: "minor"
+        deduction: 2
+        reason: "最後に盤面表示がない"
+      missing_turn_board:
+        severity: "minor"
+        deduction: 2
+        reason: "特定の手番（○または×）の入力後に盤面表示がない"
+      no_board_displayed:
+        severity: "major"
+        deduction: 6
+        reason: "入力ごとの盤面表示が実装されていない"
+    precedent_note: "過去採点実例（python課題評価）: 最後に盤面表示がない → -2点（14/16点）"
+
+  # C. じゃんけんゲーム (16点)
+  RPS-01:
+    assignment_id: "RPS"
+    title: "ユーザーが「グー」「チョキ」「パー」を入力可能"
+    default_severity: "critical"
+    default_deduction: 12
+    min_deduction: 6
+    max_deduction: 16
+  RPS-02:
+    assignment_id: "RPS"
+    title: "コンピューターがランダムに手を選択"
+    default_severity: "major"
+    default_deduction: 6
+    min_deduction: 4
+    max_deduction: 8
+    sub_rules:
+      fixed_computer_hand:
+        severity: "major"
+        deduction: 6
+        reason: "乱数を使用せずコンピューターの手が固定されている"
+  RPS-03:
+    assignment_id: "RPS"
+    title: "勝ち・負け・あいこを正しく判定して表示"
+    default_severity: "major"
+    default_deduction: 4
+    min_deduction: 1
+    max_deduction: 7
+    sub_rules:
+      always_prints_same_winner_text:
+        severity: "minor"
+        deduction: 1
+        reason: "毎回同じ勝敗メッセージ（例：「コンピュータの勝ち」）が表示される"
+      wrong_win_loss_judgment:
+        severity: "major"
+        deduction: 4
+        reason: "勝ち・負け・あいこの判定ロジックに誤りがある"
+    precedent_note: "過去採点実例（python課題評価）: 毎回\"コンピュータの勝ち\"と表示される → -1点（15/16点）"
+  RPS-04:
+    assignment_id: "RPS"
+    title: "どちらかが先に2勝した時点でゲームを終える"
+    default_severity: "major"
+    default_deduction: 6
+    min_deduction: 4
+    max_deduction: 7
+    sub_rules:
+      never_terminates_on_two_wins:
+        severity: "major"
+        deduction: 6
+        reason: "どちらかが2勝してもゲームが終わらない"
+      terminates_on_single_round_or_wrong_count:
+        severity: "major"
+        deduction: 4
+        reason: "2勝先取ではなく1回または誤った終了条件でゲームが終わる／終わらない"
+    precedent_note: "過去採点実例: 何回勝っても終わらん（ug27採点: -6点、10/16点）、じゃんけんが終わらない（python課題評価: -4点、12/16点）"
+
+non_deductible_rules:
+  - id: "ND-OX-WINCHECK"
+    assignment_id: "OX"
+    description: "○×ゲームで勝敗判定（3つ揃ったかの判定）がないことは課題文で『必須ではない』と明記されているため減点しない。"
+  - id: "ND-OX-DATASTRUCT"
+    assignment_id: "OX"
+    description: "○×ゲームの盤面データ構造（1次元リスト、2次元リスト、辞書など）や座標入力方式の違いでは減点しない。"
+  - id: "ND-VM-DICTSTYLE"
+    assignment_id: "VM"
+    description: "辞書リテラル {...} だけでなく dict() や辞書内包表記など辞書型として動作する実装はすべて許容し減点しない。"
+  - id: "ND-RPS-HANDORDER"
+    assignment_id: "RPS"
+    description: "じゃんけんでコンピューターの手がユーザー入力より先に表示される（または乱数生成される）ことは課題文に禁止されていないため自動減点しない（過去に4点減点の前例があるが新規自動減点根拠にしない）。"

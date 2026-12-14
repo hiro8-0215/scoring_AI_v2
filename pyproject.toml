@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scoring-ai"
+version = "1.0.0"
+description = "Python課題 自動採点AI（GASブリッジ ＋ WASI隔離実行 ＋ ローカルAI）"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "jsonschema>=4.18.0",
+    "requests>=2.31.0",
+    "wasmtime>=20.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
